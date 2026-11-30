@@ -65,6 +65,12 @@ All scripts save results as they go and resume after a disconnect.
 | Cost per request (Section 7.4) | `python examples/celeba_request_cost.py --rvsa-lr 1e-3` and `python examples/idd_request_cost.py` | 15–60 min |
 | Price of sharding, Tables 5–6 | `python examples/celeba_utility_vs_shards.py` | about 2 h |
 
+### Checking the reported numbers without a GPU
+
+The per-seed result files behind every table are in `results/` (see `results/README.md`).
+`python examples/pooled_analysis.py` recomputes Table 2, Table 3 and the calibration checks
+from them in a few seconds.
+
 ## GPU determinism
 
 `make_deterministic()` sets `CUBLAS_WORKSPACE_CONFIG`, disables TF32 and turns on

@@ -1,0 +1,168 @@
+{
+ "rows": [
+  {
+   "person": "celeb8068",
+   "photos": 6,
+   "shard": 3,
+   "restart_slice": 3,
+   "retrained_slices": 2,
+   "seconds": 20.4,
+   "audit_pass": true,
+   "transcript_kb": 10.3
+  },
+  {
+   "person": "celeb8139",
+   "photos": 6,
+   "shard": 4,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 40.1,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb2028",
+   "photos": 6,
+   "shard": 3,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 42.4,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb3383",
+   "photos": 6,
+   "shard": 3,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 43.1,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb5026",
+   "photos": 6,
+   "shard": 1,
+   "restart_slice": 3,
+   "retrained_slices": 2,
+   "seconds": 22.5,
+   "audit_pass": true,
+   "transcript_kb": 10.3
+  },
+  {
+   "person": "celeb99",
+   "photos": 6,
+   "shard": 3,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 42.8,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb1919",
+   "photos": 6,
+   "shard": 1,
+   "restart_slice": 2,
+   "retrained_slices": 3,
+   "seconds": 32.2,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb2944",
+   "photos": 6,
+   "shard": 2,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 43.2,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb8560",
+   "photos": 6,
+   "shard": 1,
+   "restart_slice": 2,
+   "retrained_slices": 3,
+   "seconds": 32.8,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb8430",
+   "photos": 6,
+   "shard": 4,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 42.8,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb2040",
+   "photos": 6,
+   "shard": 4,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 43.2,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb1888",
+   "photos": 6,
+   "shard": 3,
+   "restart_slice": 3,
+   "retrained_slices": 2,
+   "seconds": 22.0,
+   "audit_pass": true,
+   "transcript_kb": 10.4
+  },
+  {
+   "person": "celeb3640",
+   "photos": 6,
+   "shard": 1,
+   "restart_slice": 3,
+   "retrained_slices": 2,
+   "seconds": 22.4,
+   "audit_pass": true,
+   "transcript_kb": 10.4
+  },
+  {
+   "person": "celeb9675",
+   "photos": 6,
+   "shard": 2,
+   "restart_slice": 1,
+   "retrained_slices": 4,
+   "seconds": 42.8,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb8016",
+   "photos": 6,
+   "shard": 1,
+   "restart_slice": 2,
+   "retrained_slices": 3,
+   "seconds": 32.5,
+   "audit_pass": true,
+   "transcript_kb": 11.0
+  },
+  {
+   "person": "celeb7985",
+   "photos": 6,
+   "shard": 1,
+   "restart_slice": 4,
+   "retrained_slices": 1,
+   "seconds": 12.0,
+   "audit_pass": true,
+   "transcript_kb": 10.4
+  }
+ ],
+ "mean_fraction": 0.1953125,
+ "mean_seconds": 33.574999999999996,
+ "full_rvsa_seconds": 211,
+ "full_nonsharded_seconds": 212
+}
