@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# experiment outputs and secrets: never commit these
+*.pkl
+*.json.tmp
+shard_key.bin
+recert_runs/
+data/

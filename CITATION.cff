@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper."
+title: "RECERT: Region-Level Machine Unlearning with Auditable Forgetting Certificates"
+authors:
+  - family-names: "Sitanaboina"
+    given-names: "Sri Lakshmi Parvathi"
+    orcid: "https://orcid.org/0000-0001-6473-7341"
+    affiliation: "KKR & KSR Institute of Technology and Sciences, Guntur, India"
+repository-code: "https://github.com/sslpcsekits-cyber/recert"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-30"
