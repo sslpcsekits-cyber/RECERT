@@ -192,6 +192,106 @@
      "faces_remaining": 0
     }
    ]
+  },
+  "sisa_redact": {
+   "train_seconds": 487,
+   "rounds": [
+    {
+     "round": 0,
+     "persons_erased": 0,
+     "miou": 0.6301623469985568,
+     "iou_per_class": [
+      0.901,
+      0.354,
+      0.375,
+      0.697,
+      0.469,
+      0.728,
+      0.887
+     ],
+     "id_utility_not_erased": 0.20715408805031446,
+     "collateral_face_loss": 0.0,
+     "auc_erased": null,
+     "auc_not_erased": [
+      0.972,
+      0.965,
+      0.978
+     ],
+     "scenes_used": 1403,
+     "scenes_total": 1403,
+     "faces_remaining": 2543
+    },
+    {
+     "round": 1,
+     "persons_erased": 159,
+     "seconds": 566,
+     "retrained_slices": 16,
+     "shards_touched": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "miou": 0.6266628788693636,
+     "iou_per_class": [
+      0.897,
+      0.336,
+      0.381,
+      0.692,
+      0.466,
+      0.728,
+      0.887
+     ],
+     "id_utility_not_erased": 0.2908805031446541,
+     "collateral_face_loss": 0.0,
+     "auc_erased": [
+      0.511,
+      0.49,
+      0.534
+     ],
+     "auc_not_erased": [
+      0.949,
+      0.938,
+      0.961
+     ],
+     "scenes_used": 1403,
+     "scenes_total": 1403,
+     "faces_remaining": 1272
+    },
+    {
+     "round": 2,
+     "persons_erased": 318,
+     "seconds": 514,
+     "retrained_slices": 16,
+     "shards_touched": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "miou": 0.6347159128128462,
+     "iou_per_class": [
+      0.902,
+      0.375,
+      0.398,
+      0.695,
+      0.459,
+      0.728,
+      0.886
+     ],
+     "id_utility_not_erased": NaN,
+     "collateral_face_loss": NaN,
+     "auc_erased": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "auc_not_erased": null,
+     "scenes_used": 1403,
+     "scenes_total": 1403,
+     "faces_remaining": 0
+    }
+   ]
   }
  },
  "data": "1403 training scenes (1263 with faces), 204 validation scenes; 318 persons, 2543 pasted faces, 2544 held-back faces"

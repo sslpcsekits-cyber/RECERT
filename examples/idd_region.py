@@ -7,6 +7,9 @@ Both methods are EXACT (each equals retraining from scratch on its own counterfa
 they differ only in the unit of deletion:
   rvsa   region-level: an erased person's faces are redacted, the scenes stay in training
   sisa   image-level (SISA, Bourtoule et al.): every scene containing the person is removed
+  sisa_redact  SISA with image-level shards, but the person's faces are redacted in place
+         (scene kept) and the image's shard is retrained from its slice: isolates the
+         effect of subject-keyed sharding from that of redaction
 A stream of erasure requests removes 25% of persons per round (4 rounds = everyone).
 After every round: validation mIoU (scene context), identity accuracy for persons not yet
 erased, within-person AUC for erased persons (forgetting) and for the others, the share
@@ -45,7 +48,8 @@ ap.add_argument("--steps", type=int, default=60, help="steps per shard slice (RV
 ap.add_argument("--ctx-steps", type=int, default=240, help="steps for the RVSA context adapter")
 ap.add_argument("--rounds", type=int, default=4)
 ap.add_argument("--lr", type=float, default=1e-3)
-ap.add_argument("--methods", nargs="+", default=["rvsa", "sisa"])
+ap.add_argument("--methods", nargs="+", default=["rvsa", "sisa"],
+                help="any of: rvsa sisa sisa_redact")
 ap.add_argument("--max-train-scenes", type=int, default=None)
 ap.add_argument("--coverage", type=float, default=None,
                 help="density sweep: fraction of scenes containing faces (persons derived); "
@@ -172,6 +176,11 @@ def run_seed(seed):
                            if pipe.records[iid].region(rid).subject in set(batch)]
                 t = pipe.delete(regions, batch_id=f"seed{seed}-round{r}")
                 extra["audit_pass"] = verify_transcript(t, pipe.log, key, S, served_model_hash=pipe.deployed_hash)["ALL"]
+            elif method == "sisa_redact":
+                regions = [rid for rid, iid in pipe.region_index.items()
+                           if pipe.records[iid].region(rid).subject in set(batch)]
+                t = pipe.delete(regions, batch_id=f"seed{seed}-round{r}")
+                extra["shards_touched"] = sorted(st.component for st in t.shards)
             else:
                 imgs = sorted({iid for iid, rec in pipe.records.items()
                                if any(x.subject in set(batch) for x in rec.regions)})
@@ -198,7 +207,7 @@ all_res = [run_seed(s) for s in args.seeds]
 log("\n================ context retention under a stream of erasure requests (mean over seeds)")
 log("collateral = share of NOT-erased persons' training faces that were deleted anyway; "
     "AUC others = memorisation of persons not erased (stays high if nothing collateral is lost)")
-log(f"{'round':>5}{'persons erased':>16}{'method':>7}{'val mIoU':>10}{'scenes used':>13}"
+log(f"{'round':>5}{'persons erased':>16}{'method':>12}{'val mIoU':>10}{'scenes used':>13}"
     f"{'collateral':>12}{'AUC others':>12}{'AUC erased':>12}{'time (s)':>10}")
 for r in range(args.rounds + 1):
     for m in args.methods:
@@ -210,7 +219,7 @@ for r in range(args.rounds + 1):
         col = [x["collateral_face_loss"] for x in rows
                if not np.isnan(x.get("collateral_face_loss", float("nan")))]
         f3 = lambda v: f"{np.mean(v):.3f}" if v else "-"
-        log(f"{r:>5}{rows[0]['persons_erased']:>16}{m:>7}{np.mean([x['miou'] for x in rows]):>10.3f}"
+        log(f"{r:>5}{rows[0]['persons_erased']:>16}{m:>12}{np.mean([x['miou'] for x in rows]):>10.3f}"
             f"{np.mean([x['scenes_used'] / x['scenes_total'] for x in rows]):>12.0%}"
             f"{(f'{np.mean(col):.0%}' if col else '-'):>12}{f3(ao):>12}{f3(ae):>12}"
             f"{np.mean([x.get('seconds', 0) for x in rows]):>10.0f}")

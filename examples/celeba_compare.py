@@ -371,7 +371,7 @@ for m in args.methods:
     ok = all(ub < args.margin for _, _, ub in parts)
     log(f"  {m:9} " + "  ".join(f"{a} {mu:.3f} (<= {ub:.3f})" for a, mu, ub in parts)
         + f"   -> pooled equivalence: {ok}   [{len(rs)} seeds, {sum(x['n_persons'] for x in rs)} persons]")
-log("per-seed equivalence (24 persons per batch) is the operational certificate; the pooled bound is the "
+log(f"per-seed equivalence ({S * args.erase_per_shard} persons per batch) is the operational certificate; the pooled bound is the "
     "paper-level estimate of residual distinguishability.")
 if "exact" in args.methods:
     ex = [r["methods"]["exact"] for r in all_res]

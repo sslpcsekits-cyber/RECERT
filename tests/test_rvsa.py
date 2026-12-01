@@ -305,6 +305,33 @@ def test_sisa_image_deletion_is_exact():
             assert st["shards_touched"] == [1, 2, 3, 4]
 
 
+def test_sisa_redact_is_exact_and_keeps_scenes():
+    """Redact-SISA baseline: image-level shards, but the region is redacted in place and
+    the image's shard is retrained. Must equal training from scratch on D (-) r, keep every
+    scene, and retrain only the shards that hold the edited images."""
+    from dataclasses import replace
+    from recert.sharding import image_shard
+    for ctx_steps in (0, 10):
+        recs, cfg, tr, red = setup(slicing="image")
+        cfg = replace(cfg, mode="sisa_image", context_steps_per_slice=ctx_steps, context_slices=2)
+        pipe = RVSAPipeline(clone_records(recs), tr, red, cfg, KEY).fit()
+        h0, n0 = pipe.deployed_hash, len(pipe.records)
+        first, second = pick_regions(recs, 2, seed=5), pick_regions(recs, 5, seed=6)
+        second = [r for r in second if r not in first]
+        idx = {r.region_id: rec.image_id for rec in recs.values() for r in rec.regions}
+        before = pipe.state_hashes()
+        t = pipe.delete(first)
+        touched = {image_shard(KEY, idx[r], 4) for r in first}
+        assert sorted(st.component for st in t.shards) == sorted(touched)
+        after = pipe.state_hashes()
+        assert all(after[k] == before[k] for k in before if k not in touched)
+        pipe.delete(second)
+        assert pipe.deployed_hash != h0 and len(pipe.records) == n0
+        ref = from_scratch(recs, cfg, tr, red, first + second)
+        assert pipe.state_hashes() == ref.state_hashes(), ctx_steps
+        assert pipe.deployed_hash == ref.deployed_hash
+
+
 def test_assignment_is_by_subject():
     recs, cfg, *_ = setup()
     for rec in recs.values():

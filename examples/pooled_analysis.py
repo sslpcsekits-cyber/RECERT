@@ -78,3 +78,25 @@ if RL:
                 d = v - np.array([r["methods"]["exact"][step]["conf"]["auc"] for r in RL])
                 line += f"  vs exact {d.mean():+.3f}, higher in {int((d > 0).sum())}/{k}"
             print(line)
+
+# ---------------------------------------------------------------- confirmatory 52-person run
+C = sorted(glob.glob(os.path.join(args.results, "celeba_n52", "seed1[0-9][0-9].json")))
+if C:
+    C = [json.load(open(f)) for f in C]
+    print(f"\nConfirmatory run: {len(C)} batches of {C[0]['methods']['exact']['n_persons']} erased persons "
+          f"(predictions: results/celeba_n52/predictions.json, committed before the runs)")
+    for m in ["exact", "noop", "neggrad", "salun"]:
+        if not all(m in r["methods"] for r in C):
+            continue
+        row = []
+        for r in C:
+            x = r["methods"][m]
+            verdict = "equivalent" if x["equivalence_issued"] else ("refused" if not x["issued"] else "fail-to-detect only")
+            row.append(f"seed {r['seed']}: {verdict} (lira AUC {x['wauc_erased']['lira'][0]:.3f}, "
+                       f"max upper {max(x['auc_upper'].values()):.3f})")
+        print(f"{m:9} " + "; ".join(row))
+    for a in A:
+        p = np.concatenate([r["methods"]["exact"]["raw_person_p"][a] for r in C])
+        ks = [stats.kstest(r["methods"]["exact"]["raw_person_p"][a], "uniform").pvalue for r in C]
+        print(f"exact {a:7} per-batch KS p {', '.join(f'{k:.3f}' for k in ks)}; pooled n={len(p)} "
+              f"share p<=0.05 {np.mean(p <= 0.05):.3f}, KS p={stats.kstest(p, 'uniform').pvalue:.3f}")

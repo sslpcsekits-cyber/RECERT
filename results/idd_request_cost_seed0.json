@@ -286,6 +286,165 @@
      "audit": null
     }
    ]
+  },
+  "sisa_redact": {
+   "full_training_seconds": 400,
+   "requests": [
+    {
+     "person": "celeb4631",
+     "own_faces": 8,
+     "shards_touched": [
+      2,
+      3,
+      4
+     ],
+     "retrained_slices": 10,
+     "seconds": 197.6,
+     "train_seconds": 196.7,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb8326",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "retrained_slices": 13,
+     "seconds": 256.8,
+     "train_seconds": 255.4,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb1619",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      2,
+      4
+     ],
+     "retrained_slices": 10,
+     "seconds": 197.8,
+     "train_seconds": 196.7,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb5353",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      3,
+      4
+     ],
+     "retrained_slices": 8,
+     "seconds": 158.1,
+     "train_seconds": 157.1,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb5437",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "retrained_slices": 14,
+     "seconds": 276.2,
+     "train_seconds": 274.9,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb9742",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      3,
+      4
+     ],
+     "retrained_slices": 11,
+     "seconds": 216.6,
+     "train_seconds": 215.6,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb3670",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "retrained_slices": 12,
+     "seconds": 236.2,
+     "train_seconds": 235.0,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb368",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "retrained_slices": 12,
+     "seconds": 236.7,
+     "train_seconds": 235.3,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb2869",
+     "own_faces": 8,
+     "shards_touched": [
+      2,
+      3,
+      4
+     ],
+     "retrained_slices": 12,
+     "seconds": 236.2,
+     "train_seconds": 235.2,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    },
+    {
+     "person": "celeb389",
+     "own_faces": 8,
+     "shards_touched": [
+      1,
+      2,
+      4
+     ],
+     "retrained_slices": 10,
+     "seconds": 197.2,
+     "train_seconds": 196.4,
+     "scenes_removed": 0,
+     "collateral_faces": 0,
+     "audit": null
+    }
+   ]
   }
  }
 }

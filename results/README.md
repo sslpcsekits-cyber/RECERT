@@ -17,8 +17,10 @@ Model snapshots (`*.pkl`) and keys were deliberately left out.
 | `idd_region/density_0.3`, `_0.6`, `_0.9` | Table 4 and Fig. 2 | `idd_region.py --coverage d --rounds 2` |
 | `idd_request_cost_seed0.json` | Section 7.4, 10 single-person requests | `idd_request_cost.py` |
 | `utility_vs_shards/` | Table 6 | `celeba_utility_vs_shards.py` |
+| `celeba_n52/` | Section 7.2, Table 3a: confirmatory batches of 52 persons (seeds 100–102); `predictions.json` was committed (38a2208) before the runs | `celeba_compare.py --train-ids 160 --erase-per-shard 13` |
+| `idd_region/density_0.9/` (method `sisa_redact`) | Section 7.3, redact-SISA baseline | `idd_region.py --coverage 0.9 --rounds 2 --methods rvsa sisa sisa_redact` |
 
-To recompute Table 2, Table 3 and the calibration checks from these files (no GPU needed):
+To recompute Table 2, Table 3, Table 3a and the calibration checks from these files (no GPU needed):
 
 ```bash
 python examples/pooled_analysis.py

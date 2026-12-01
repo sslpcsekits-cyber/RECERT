@@ -266,7 +266,10 @@ class RVSAPipeline:
         for rid in region_ids:
             iid = self.region_index[rid]
             r = self.records[iid].region(rid)
-            per_leaf[(self.shard(r.subject), iid)].append((rid, r.subject))
+            # SISA (image-level placement): the leaf is the image's own shard
+            k = (image_shard(self.key, iid, self.cfg.num_shards) if self.cfg.mode == "sisa_image"
+                 else self.shard(r.subject))
+            per_leaf[(k, iid)].append((rid, r.subject))
 
         old_state = {}
         for (k, iid), regs in per_leaf.items():
@@ -282,7 +285,8 @@ class RVSAPipeline:
             if before is not None:
                 after = self._invariant_snapshot(iid, k)
                 assert before == after, f"redaction convention violated for {iid}"
-            still_in_shard = k in shard_regions(self.records[iid], self.key, self.cfg.num_shards)
+            still_in_shard = (self.cfg.mode == "sisa_image"  # redact-SISA keeps the scene
+                              or k in shard_regions(self.records[iid], self.key, self.cfg.num_shards))
             flag = "redacted" if still_in_shard else "dropped"
             if not still_in_shard:
                 self.tombstones[(k, j)].append(iid)

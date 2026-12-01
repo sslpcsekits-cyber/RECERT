@@ -64,6 +64,8 @@ All scripts save results as they go and resume after a disconnect.
 | Region vs image erasure, Table 4 and Fig. 2 | `python examples/idd_region.py --seeds 0 1 2` and `--coverage 0.3 / 0.6 / 0.9 --rounds 2` | about 75 min per seed |
 | Cost per request (Section 7.4) | `python examples/celeba_request_cost.py --rvsa-lr 1e-3` and `python examples/idd_request_cost.py` | 15–60 min |
 | Price of sharding, Tables 5–6 | `python examples/celeba_utility_vs_shards.py` | about 2 h |
+| Confirmatory 52-person batches, Table 3a | `python examples/celeba_compare.py --seeds 100 101 102 --train-ids 160 --erase-per-shard 13 --rvsa-lr 1e-3 --no-monolithic --methods exact noop neggrad salun --save-dir <dir>` | about 45 min per seed |
+| Redact-SISA baseline (Section 7.3) | `python examples/idd_region.py --coverage 0.9 --rounds 2 --methods rvsa sisa sisa_redact` | about 30 min per seed |
 
 ### Checking the reported numbers without a GPU
 
