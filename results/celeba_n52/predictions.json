@@ -1,1 +1,11 @@
-
+{
+ "written_utc": "2026-12-01T08:30:29.165613Z",
+ "design": "CelebA, seeds 100-102 (unused before), 160 persons, 13 erased per shard = 52 per batch, rvsa-lr 1e-3, alpha 0.05, margin 0.60, attacks conf/margin/LiRA",
+ "basis": "Appendix B: n >= 50 gives 95% equivalence for exact erasure and 80% power at AUC 0.58",
+ "predictions": {
+  "exact": "equivalence certificate (upper bound < 0.60 for all three attacks) in every batch; no residual detected",
+  "noop": "refused in every batch (residual detected)",
+  "neggrad": "refused in every batch (lower bound > 0.5 for at least one attack)",
+  "salun": "no prediction (exploratory)"
+ }
+}
