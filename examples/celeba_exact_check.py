@@ -55,8 +55,12 @@ trainer = TorchLoRATrainer(TorchLoRAConfig(
 S, L = 4, 4
 cfg = RVSAConfig(num_shards=S, num_slices=L, steps_per_slice=args.steps, context_steps_per_slice=0,
                  batch_size=16, aggregation="ensemble", slicing="subject")
-results = []
+out_path = os.path.join(args.main_dir, "exact_check.json")
+results = json.load(open(out_path)) if os.path.exists(out_path) else []  # earlier seeds are kept
 for seed in args.seeds:
+    if any(r["seed"] == seed for r in results):
+        log(f"seed {seed}: checked earlier")
+        continue
     main = json.load(open(os.path.join(args.main_dir, f"seed{seed}.json")))
     split = build_celeba(args.img_dir, os.path.join(args.anno_dir, "identity_CelebA.txt"), part,
                          n_train_ids=args.train_ids, n_heldout_ids=0, imgs_per_id=args.imgs_per_id, seed=seed)
@@ -89,10 +93,10 @@ for seed in args.seeds:
     dep = A.deployed_hash == B.deployed_hash
     log(f"seed {seed}: components equal {same}  deployed model equal: {dep}")
     results.append({"seed": seed, "components_equal": same, "deployed_equal": dep})
+    json.dump(results, open(out_path, "w"), indent=1)  # saved after every seed
 
 log("\n================ exactness in the main CelebA setting")
 for r in results:
     log(f"seed {r['seed']}: {'BITWISE EQUAL' if r['deployed_equal'] and all(r['components_equal'].values()) else 'DIFFERENT'}"
         f"  {r['components_equal']}")
-json.dump(results, open(os.path.join(args.main_dir, "exact_check.json"), "w"), indent=1)
-log("saved " + os.path.join(args.main_dir, "exact_check.json"))
+log(f"saved {out_path} ({len(results)} seeds)")

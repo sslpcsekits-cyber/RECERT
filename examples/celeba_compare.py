@@ -27,6 +27,7 @@ import argparse
 import json
 import os
 import pickle
+import re
 import sys
 import time
 
@@ -60,7 +61,8 @@ ap.add_argument("--forget-weight", type=float, default=1.0)
 ap.add_argument("--alpha", type=float, default=0.05)
 ap.add_argument("--margin", type=float, default=0.60)
 ap.add_argument("--methods", nargs="+", default=["exact", "noop", "finetune", "neggrad"],
-                help="also: scrub, salun (added to finished seeds from their saved snapshot and shadows)")
+                help="also: scrub, salun (added to finished seeds from their saved snapshot and shadows); "
+                     "a numeric suffix overrides the step budget, e.g. neggrad130 salun130")
 ap.add_argument("--no-monolithic", action="store_true")
 ap.add_argument("--mono-lrs", type=float, nargs="+", default=[1e-3, 3e-4, 1e-4],
                 help="learning rates tried for the non-sharded baseline (validation photos, seed 0)")
@@ -290,7 +292,10 @@ def run_seed_methods(seed, res):
                      "restart_slices": [s.restart_slice for s in t.shards],
                      "transcript_kb": round(t.size_bytes() / 1024, 1)}
         else:
-            model, info = apply_baseline(pipe, m, erased, args.baseline_steps, seed, args.forget_weight)
+            # "neggrad130" = NegGrad+ with 130 steps per affected shard (budget override)
+            base, steps = re.fullmatch(r"([a-z_]+?)(\d*)", m).groups()
+            model, info = apply_baseline(pipe, base, erased, int(steps) if steps else args.baseline_steps,
+                                         seed, args.forget_weight)
             extra = {"steps_per_shard": info["steps_per_shard"]}
         secs = round(time.time() - t0)
         try:

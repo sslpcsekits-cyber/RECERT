@@ -1,7 +1,7 @@
 # RECERT: exact, auditable, region-level machine unlearning
 
 Code for the paper *Region-Level Machine Unlearning with Auditable Forgetting Certificates for
-Vision Foundation Models in Privacy-Sensitive Public Imagery*.
+Pretrained Vision Backbones in Privacy-Sensitive Public Imagery*.
 
 RECERT erases a **region** of an image (a face, a licence plate) from an adapted vision
 foundation model, rather than the whole image. It has three parts:
@@ -58,19 +58,21 @@ All scripts save results as they go and resume after a disconnect.
 | Result | Command | Time on a T4 |
 | --- | --- | --- |
 | Certificates, Table 2 (10 seeds) | `python examples/celeba_compare.py --rvsa-lr 1e-3 --methods exact noop finetune neggrad scrub salun` | about 1 h per seed |
-| Relearning test, Table 3 | `python examples/celeba_relearn.py --rvsa-lr 1e-3` | about 8 min per seed |
+| Relearning test, Table 4 | `python examples/celeba_relearn.py --rvsa-lr 1e-3` | about 8 min per seed |
 | Placebo check (Section 7.2) | `python examples/celeba_placebo.py --rvsa-lr 1e-3` | about 5 min per seed |
 | Exactness in the main setting (Section 7.1) | `python examples/celeba_exact_check.py --rvsa-lr 1e-3 --seeds 6 5 0` | about 8 min per seed |
-| Region vs image erasure, Table 4 and Fig. 2 | `python examples/idd_region.py --seeds 0 1 2` and `--coverage 0.3 / 0.6 / 0.9 --rounds 2` | about 75 min per seed |
+| Region vs image erasure, Table 5 and Fig. 2 | `python examples/idd_region.py --seeds 0 1 2` and `--coverage 0.3 / 0.6 / 0.9 --rounds 2` | about 75 min per seed |
 | Cost per request (Section 7.4) | `python examples/celeba_request_cost.py --rvsa-lr 1e-3` and `python examples/idd_request_cost.py` | 15–60 min |
-| Price of sharding, Tables 5–6 | `python examples/celeba_utility_vs_shards.py` | about 2 h |
-| Confirmatory 52-person batches, Table 3a | `python examples/celeba_compare.py --seeds 100 101 102 --train-ids 160 --erase-per-shard 13 --rvsa-lr 1e-3 --no-monolithic --methods exact noop neggrad salun --save-dir <dir>` | about 45 min per seed |
+| Price of sharding, Tables 6–7 | `python examples/celeba_utility_vs_shards.py` | about 2 h |
+| Confirmatory 52-person batches, Table 3 | `python examples/celeba_compare.py --seeds 100 101 102 --train-ids 160 --erase-per-shard 13 --rvsa-lr 1e-3 --no-monolithic --methods exact noop neggrad salun --save-dir <dir>` | about 45 min per seed |
+| IDD certificates (Section 7.3) | `python examples/idd_certify.py --coverage 0.9 --seeds 0 1 2` | about 30 min per seed |
+| Qualitative figure: what each party sees (Fig. 2) | `python examples/make_figures.py` (add `--with-seg` after `idd_certify.py` for the segmentation panel) | 1–12 min |
 | Redact-SISA baseline (Section 7.3) | `python examples/idd_region.py --coverage 0.9 --rounds 2 --methods rvsa sisa sisa_redact` | about 30 min per seed |
 
 ### Checking the reported numbers without a GPU
 
 The per-seed result files behind every table are in `results/` (see `results/README.md`).
-`python examples/pooled_analysis.py` recomputes Table 2, Table 3 and the calibration checks
+`python examples/pooled_analysis.py` recomputes Table 2, Table 3, Table 4 and the calibration checks
 from them in a few seconds.
 
 ## GPU determinism

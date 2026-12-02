@@ -1,0 +1,212 @@
+{
+ "seed": 1,
+ "methods": {
+  "exact": {
+   "wauc_erased": {
+    "conf": [
+     0.48,
+     0.438,
+     0.52
+    ],
+    "margin": [
+     0.498,
+     0.456,
+     0.538
+    ]
+   },
+   "auc_upper": {
+    "conf": 0.52,
+    "margin": 0.538
+   },
+   "batch_p": {
+    "conf": 0.8328,
+    "margin": 0.6727
+   },
+   "batch_reject": false,
+   "n_persons": 52,
+   "id_utility_not_erased": 0.27208646616541354,
+   "miou": 0.6389699104410972,
+   "issued": true,
+   "equivalence_issued": true,
+   "seconds": 373,
+   "audit_pass": true,
+   "restart_slices": [
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "noop": {
+   "wauc_erased": {
+    "conf": [
+     0.932,
+     0.905,
+     0.958
+    ],
+    "margin": [
+     0.876,
+     0.845,
+     0.907
+    ]
+   },
+   "auc_upper": {
+    "conf": 0.958,
+    "margin": 0.907
+   },
+   "batch_p": {
+    "conf": 0.0002,
+    "margin": 0.0002
+   },
+   "batch_reject": true,
+   "n_persons": 52,
+   "id_utility_not_erased": 0.24013157894736842,
+   "miou": 0.6405593943885828,
+   "issued": false,
+   "equivalence_issued": false,
+   "seconds": 0,
+   "steps_per_shard": 0
+  },
+  "neggrad130": {
+   "wauc_erased": {
+    "conf": [
+     0.549,
+     0.507,
+     0.592
+    ],
+    "margin": [
+     0.547,
+     0.505,
+     0.59
+    ]
+   },
+   "auc_upper": {
+    "conf": 0.592,
+    "margin": 0.59
+   },
+   "batch_p": {
+    "conf": 0.0002,
+    "margin": 0.0004
+   },
+   "batch_reject": true,
+   "n_persons": 52,
+   "id_utility_not_erased": 0.2598684210526316,
+   "miou": 0.6366902031521585,
+   "issued": false,
+   "equivalence_issued": true,
+   "seconds": 312,
+   "steps_per_shard": 130
+  },
+  "salun130": {
+   "wauc_erased": {
+    "conf": [
+     0.692,
+     0.655,
+     0.729
+    ],
+    "margin": [
+     0.656,
+     0.618,
+     0.691
+    ]
+   },
+   "auc_upper": {
+    "conf": 0.729,
+    "margin": 0.691
+   },
+   "batch_p": {
+    "conf": 0.0002,
+    "margin": 0.0002
+   },
+   "batch_reject": true,
+   "n_persons": 52,
+   "id_utility_not_erased": 0.23778195488721804,
+   "miou": 0.638341131813536,
+   "issued": false,
+   "equivalence_issued": false,
+   "seconds": 268,
+   "steps_per_shard": 130
+  }
+ },
+ "data": "1403 training scenes (1263 with faces), 204 validation scenes; 318 persons, 2543 pasted faces, 2544 held-back faces",
+ "erased": [
+  "celeb8187",
+  "celeb2635",
+  "celeb6456",
+  "celeb6241",
+  "celeb3042",
+  "celeb6161",
+  "celeb9050",
+  "celeb146",
+  "celeb868",
+  "celeb6556",
+  "celeb4057",
+  "celeb2353",
+  "celeb9115",
+  "celeb8458",
+  "celeb6210",
+  "celeb4995",
+  "celeb5513",
+  "celeb3738",
+  "celeb2175",
+  "celeb9041",
+  "celeb4394",
+  "celeb6658",
+  "celeb5461",
+  "celeb2137",
+  "celeb117",
+  "celeb7963",
+  "celeb8887",
+  "celeb5566",
+  "celeb873",
+  "celeb4425",
+  "celeb1538",
+  "celeb675",
+  "celeb450",
+  "celeb7474",
+  "celeb5225",
+  "celeb9501",
+  "celeb6836",
+  "celeb2998",
+  "celeb4721",
+  "celeb8896",
+  "celeb9843",
+  "celeb8274",
+  "celeb1394",
+  "celeb15",
+  "celeb697",
+  "celeb3164",
+  "celeb414",
+  "celeb4910",
+  "celeb1548",
+  "celeb9711",
+  "celeb1103",
+  "celeb6214"
+ ],
+ "before": {
+  "wauc_erased": {
+   "conf": [
+    0.932,
+    0.905,
+    0.958
+   ],
+   "margin": [
+    0.876,
+    0.845,
+    0.907
+   ]
+  },
+  "auc_upper": {
+   "conf": 0.958,
+   "margin": 0.907
+  },
+  "batch_p": {
+   "conf": 0.0002,
+   "margin": 0.0002
+  },
+  "batch_reject": true,
+  "n_persons": 52,
+  "id_utility_not_erased": 0.24013157894736842,
+  "miou": 0.6405593943885828
+ }
+}
