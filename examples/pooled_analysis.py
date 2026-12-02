@@ -1,4 +1,4 @@
-"""Recompute the paper's pooled CelebA results (Table 2, Table 3, Section 7.2 checks) from the
+"""Recompute the paper's pooled CelebA results (Table 2, Tables 3–4, Section 7.2 checks) from the
 per-seed result files in results/. No GPU or dataset needed.
 
   python examples/pooled_analysis.py                  # uses ./results
@@ -63,7 +63,7 @@ print(f"\nUtility: RVSA before {np.mean(b):.3f}, after exact {np.mean(ex):.3f}; 
 
 RL = load(os.path.join(args.results, "celeba_relearning"))
 if RL:
-    print(f"\nTable 3: relearning test, {len(RL)} seeds (conf AUC, member vs remaining held-back)")
+    print(f"\nTable 4: relearning test, {len(RL)} seeds (conf AUC, member vs remaining held-back)")
     rm = [m for m in ["exact", "salun", "neggrad", "scrub", "noop"] if all(m in r["methods"] for r in RL)]
     k = len(RL)
     t2 = stats.t.ppf(1 - 0.05 / 2, k - 1)
@@ -85,7 +85,7 @@ if C:
     C = [json.load(open(f)) for f in C]
     print(f"\nConfirmatory run: {len(C)} batches of {C[0]['methods']['exact']['n_persons']} erased persons "
           f"(predictions: results/celeba_n52/predictions.json, committed before the runs)")
-    for m in ["exact", "noop", "neggrad", "salun"]:
+    for m in ["exact", "noop", "neggrad", "salun", "neggrad130", "salun130"]:
         if not all(m in r["methods"] for r in C):
             continue
         row = []
